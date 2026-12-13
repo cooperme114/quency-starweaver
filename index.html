@@ -363,6 +363,7 @@ function inventoryFromLine(line){
   if(match){const first=/^\d+$/.test(match[1]),n=Number(match[first?1:2]);if(Number.isSafeInteger(n)&&n>=1&&n<=999999){qty=n;name=match[first?2:1]}}
   return {name,qty,type:guessInventoryType(name),notes:''};
 }
+function defaultInventoryItems(){return [{"name":"Torch","qty":1,"type":"Gear","notes":"Reusable"},{"name":"50 ft. rope","qty":1,"type":"Gear","notes":"Hempen, braided"},{"name":"Basic supplies","qty":1,"type":"Gear","notes":"General Adventuring Necessities"},{"name":"Minor Health Potion","qty":1,"type":"Consumable","notes":"Clear 1d4 marked Hit Points"},{"name":"Romance Novel","qty":1,"type":"Personal","notes":"Of Silk and Sorcery"},{"name":"Songbook","qty":1,"type":"Gear","notes":"Spellcasting Focus"},{"name":"Nomadic Pack","qty":1,"type":"Gear","notes":"Wearable"}]}
 function cleanInventory(data,s){
   s.inventoryItems=[];
   if(Array.isArray(data?.inventoryItems)){
@@ -370,8 +371,15 @@ function cleanInventory(data,s){
       if(!entry||typeof entry.name!=='string'||!entry.name.trim())continue;
       s.inventoryItems.push({name:entry.name.trim(),qty:Number.isSafeInteger(entry.qty)&&entry.qty>0?Math.min(entry.qty,999999):1,type:inventoryCategories().includes(entry.type)?entry.type:'Other',notes:typeof entry.notes==='string'?entry.notes:''});
     }
+  }else if(typeof data?.texts?.inventory==='string'){
+    const initial=defaultInventoryItems();
+    s.inventoryItems=s.texts.inventory.split('\n').filter(line=>line.trim()).map(inventoryFromLine).map(item=>{
+      const key=item.name.toLowerCase()==='songbook (spellcasting focus)'?'songbook':item.name.toLowerCase();
+      const match=initial.find(x=>x.name.toLowerCase()===key);
+      return match?{...match,qty:item.qty}:item;
+    });
   }else{
-    s.inventoryItems=s.texts.inventory.split('\n').filter(line=>line.trim()).map(inventoryFromLine);
+    s.inventoryItems=defaultInventoryItems();
   }
   syncInventoryText(s);
 }
