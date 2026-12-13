@@ -212,6 +212,23 @@ html{scroll-behavior:smooth}
 .description-field h3{margin:0;font-size:16px;color:var(--burg);line-height:1.2}
 .description-field p{margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere;color:var(--ink)}
 @media(max-width:620px){.description-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.description-field:last-child{grid-column:1/-1}}
+
+/* Warm walnut backdrop behind the character sheet */
+body{
+  background-color:#785039;
+  background-image:
+    linear-gradient(90deg,#24100638 0%,transparent 18%,#f0b3760d 46%,transparent 77%,#21100838 100%),
+    repeating-linear-gradient(0deg,#392519a0 0px,#392519a0 2px,#c795603b 3px,#a3704730 5px,transparent 9px,transparent 136px,#3c231b60 141px,#3c231b60 143px),
+    repeating-linear-gradient(0deg,#4e2d1b13 0px,transparent 1px,transparent 5px,#c6966723 6px,transparent 8px,transparent 15px,#4729191a 16px,transparent 18px),
+    repeating-linear-gradient(1deg,transparent 0px,#cf9b6220 2px,transparent 4px,transparent 12px,#3c211921 13px,transparent 16px,transparent 29px),
+    repeating-linear-gradient(0deg,#76513a 0px,#8f6043 67px,#745038 143px,#66422f 144px,#7b5137 210px,#8a5c40 286px,#76513a 287px);
+  background-repeat:repeat-y,repeat,repeat,repeat,repeat;
+  background-size:100% 100%,auto,auto,auto,auto;
+  background-attachment:fixed,scroll,scroll,scroll,scroll;
+}
+.panel,.dice-panel{box-shadow:0 3px 9px #29170f3d}
+#status,.footer{color:#fff1d3;text-shadow:0 1px 3px #2b170f}
+@media print{body{background:#fff!important}.panel,.dice-panel{box-shadow:none}#status,.footer{color:var(--ink);text-shadow:none}}
 </style><!--
 Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
