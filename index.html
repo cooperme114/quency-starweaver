@@ -229,6 +229,37 @@ body{
 .panel,.dice-panel{box-shadow:0 3px 9px #29170f3d}
 #status,.footer{color:#fff1d3;text-shadow:0 1px 3px #2b170f}
 @media print{body{background:#fff!important}.panel,.dice-panel{box-shadow:none}#status,.footer{color:var(--ink);text-shadow:none}}
+
+/* Celestial goldwork inspired by Quency's circus costume */
+.panel,.dice-panel{
+  position:relative;
+  border:4px double #bc9250;
+  border-radius:10px;
+  box-shadow:0 0 0 1px #553721,0 4px 10px #2c1a124d,inset 0 0 0 1px #f0d39e;
+}
+.panel>h2,.dice-panel>h2{position:relative;border-bottom:3px double #d4aa64;padding-top:12px;padding-bottom:12px}
+.panel>h2::before,.dice-panel>h2::before{
+  content:"";position:absolute;pointer-events:none;inset:3px 4px;
+  border-top:1px dashed #e8c47e91;border-bottom:1px dashed #e8c47e91;
+}
+.panel:not(.chronicle)>h2,.dice-panel>h2{padding-right:86px}
+.panel:not(.chronicle)>h2::after,.dice-panel>h2::after{
+  content:"✧  ☾  ✦";position:absolute;pointer-events:none;right:13px;top:50%;transform:translateY(-50%);
+  font:16px/1 "Segoe UI Symbol",Georgia,serif;color:#ebc782;letter-spacing:2px;text-shadow:0 0 5px #f2d79435;white-space:nowrap;
+}
+.panel::before,.panel::after,.dice-panel::before,.dice-panel::after{
+  content:"✧";position:absolute;bottom:2px;color:#b78b4c;font:12px/1 "Segoe UI Symbol",Georgia,serif;pointer-events:none;z-index:1;
+}
+.panel::before,.dice-panel::before{left:3px}
+.panel::after,.dice-panel::after{right:3px}
+.sheet-sidebar,.hero{border:4px double #c29a58}
+@media(max-width:620px){
+  .panel:not(.chronicle)>h2,.dice-panel>h2{padding-right:43px}
+  .panel:not(.chronicle)>h2::after,.dice-panel>h2::after{content:"✦";right:12px;letter-spacing:0;font-size:15px}
+}
+@media print{
+  .panel,.dice-panel,.sheet-sidebar,.hero{box-shadow:none}
+}
 </style><!--
 Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
